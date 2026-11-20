@@ -2,8 +2,8 @@
 
 [AgentAlarm](https://alarm.achub.net) lets AI agents, scripts and CI reach your iPhone. An alert without a time is a
 **notification**, now, in the app's Notifications feed; with a time (`--at`) it is a **reminder** in the Reminders list.
-Quiet by default. A **call** (`--ring`, or `--urgent`) **rings your phone** like an alarm (Apple's AlarmKit), through
-Silent and Focus, until you tap Done or Snooze. Nothing dials your number: it is never a phone call.
+Quiet by default. An **urgent alert** (`--ring`, or `--urgent`) **rings your phone** like an alarm (Apple's AlarmKit),
+through Silent and Focus, until you tap Done or Snooze. Nothing dials your number: it is never a phone call.
 
 Agents usually connect over MCP: they decide when to alert you. The pieces here make alerts **deterministic**: agent
 hooks fire on the agent's own events (task finished, needs your decision), whether or not the model remembers to send
@@ -17,7 +17,7 @@ an alert, and a CLI sends alerts from any script.
 
 **The default is quiet:** hooks send notifications (no time) for "task finished" and "needs your decision", only while
 you are away from the computer. Ring only for what you mark urgent: a failed deploy (`agentalarm --ring` in CI), an
-agent you asked to "call me when it's done", the alerts you chose to ring in the app.
+agent you asked to "ring me when it's done", the alerts you chose to ring in the app.
 
 Works with AI agents that support MCP, for example Claude Code, Codex, Cursor, VS Code, Windsurf and Grok-based bots.
 AgentAlarm is not affiliated with Anthropic, OpenAI, Anysphere, Microsoft or xAI.
@@ -49,7 +49,7 @@ AgentAlarm is not affiliated with Anthropic, OpenAI, Anysphere, Microsoft or xAI
 
 ```bash
 agentalarm "Backup finished"                          # a notification, now (the app's feed)
-agentalarm "Deploy failed" --ring --color red         # a call: rings now
+agentalarm "Deploy failed" --ring --color red         # urgent: rings now
 agentalarm "Stand-up" --at 2026-10-28T09:00           # a reminder; your timezone (set in the app), or add an offset
 agentalarm "Disk 95% full" -r -b "db-1: /var 95%" --sound urgentpulse -i exclamationmark.triangle
 agentalarm "Dentist" --at 2026-10-28T15:00 -l "12 Baker St, London" -i heart
@@ -63,9 +63,10 @@ agentalarm config set minTaskMinutes 10               # one hook option; `agenta
   opens it in Maps). `--sound` (with `--ring`): default, calmpiano, softbells, sunrise, chime, brightmarimba, upbeatpop,
   urgentpulse, loudalarm, stadium.
 - Exit codes: 0 sent, 1 network or server error, 2 usage, 3 not logged in or key rejected, 4 refused by the server
-  (limits per day: 500 notifications, 30 calls (5 an hour), 20 notifications a minute from one key; reminders: 100 on
-  one day, 500 unfinished, 200 created a day; the server's message is printed). The same title from the same key within
-  2 minutes updates the notification it sent instead of adding one.
+  (limits: 500 notifications a day and 20 a minute from one key; urgent alerts 30 a day and 5 an hour on Free, 100 and
+  20 with Pro; reminders: 100 on one day, 500 unfinished, 200 created a day; the server's message is printed). On Free,
+  5 urgent alerts a day ring and later ones are saved without ringing; Pro rings 100 a day. The same title from the
+  same key within 2 minutes updates the notification it sent instead of adding one.
 - `AGENTALARM_KEY` in the environment wins over the saved key (CI). `agentalarm logout` revokes the key on the server
   and removes it locally. In the Claude Code hooks plugin, its **AgentAlarm key** option
   (`CLAUDE_PLUGIN_OPTION_AGENTALARM_KEY`) comes after `AGENTALARM_KEY` and before the saved key.

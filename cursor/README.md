@@ -1,7 +1,7 @@
 # AgentAlarm for Cursor
 
 Your iPhone gets a quiet notification when a long Cursor agent task finishes, but only while you are away from the
-computer. The agent can also send notifications, set reminders and, when you ask it to "call me when it's done", ring
+computer. The agent can also send notifications, set reminders and, when you ask it to "ring me when it's done", ring
 your phone like an alarm, through Silent and Focus. AgentAlarm never places phone calls.
 
 ## Install

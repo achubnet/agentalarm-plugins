@@ -2,7 +2,7 @@
 
 Alerts on your iPhone from scripts, CI and AI agents, through [AgentAlarm](https://alarm.achub.net). Without a time an
 alert is a notification, now (the app's Notifications feed); with `--at` it is a reminder (the Reminders list). Quiet by
-default; `--ring` makes it a call that rings your phone like an alarm, through Silent and Focus, until you tap Done or
+default; `--ring` makes it an urgent alert that rings your phone like an alarm, through Silent and Focus, until you tap Done or
 Snooze. It is never a phone call. Node 18+, no dependencies.
 
 ```bash
