@@ -1,13 +1,26 @@
-# AgentAlarm integrations
+# AgentAlarm
 
-[AgentAlarm](https://alarm.achub.net) lets AI agents, scripts and CI reach your iPhone. An alert without a time is a
-**notification**, now, in the app's Notifications feed; with a time (`--at`) it is a **reminder** in the Reminders list.
-Quiet by default. An **urgent alert** (`--ring`, or `--urgent`) **rings your phone** like an alarm (Apple's AlarmKit),
-through Silent and Focus, until you tap Done or Snooze. Nothing dials your number: it is never a phone call.
+[AgentAlarm](https://alarm.achub.net) lets Claude, ChatGPT and any MCP app set reminders on your iPhone and ring you
+like an alarm (Apple's AlarmKit), even on silent, until you tap Done or Snooze. It never places a phone call. Ask your
+AI, for example:
 
-Agents usually connect over MCP: they decide when to alert you. The pieces here make alerts **deterministic**: agent
-hooks fire on the agent's own events (task finished, needs your decision), whether or not the model remembers to send
-an alert, and a CLI sends alerts from any script.
+- "Ring me at 7 tomorrow to leave for the airport."
+- "Remind me Friday at 10 to pay the rent."
+- "Add milk to our shopping list."
+
+It also does shared reminders for a family or a team, task progress (live on the Lock Screen with Pro) and shared
+lists. AgentAlarm is in the Claude and the ChatGPT app directories: add it there and just ask. Free on the
+[App Store](https://alarm.achub.net/app?ref=github-plugins), iOS 26 or later.
+
+## This repository: coding agents, scripts and CI
+
+The pieces here are for Claude Code, Cursor, Codex and your own scripts. Agents connect over MCP and decide when to
+reach you; the hooks make it **deterministic**: they fire on the agent's own events (task finished, needs your
+decision) whether or not the model remembers, and the CLI sends alerts from any script or CI job.
+
+An alert with a time (`--at`) is a **reminder** in the app's Reminders list; without a time it is a **notification**,
+now, in the Notifications feed. Quiet by default; an **urgent alert** (`--ring`, or `--urgent`) rings through Silent
+and Focus.
 
 | Folder | What it is |
 |---|---|
